@@ -109,17 +109,17 @@
     return st.defs;
   }
 
+  // Chama uma Edge Function com a mesma ligação (e a mesma sessão) que o resto da loja usa.
   async function chamarFuncao(nome, corpo) {
     const { data: s } = await sb.auth.getSession();
     if (!s.session) throw new Error("SEM_SESSAO");
-    const r = await fetch(FN + nome, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.session.access_token, apikey: FD_SUPABASE.key },
-      body: JSON.stringify(corpo),
-    });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.erro || "HTTP " + r.status);
-    return j;
+    const { data, error } = await sb.functions.invoke(nome, { body: corpo });
+    if (error) {
+      let m = error.message || "Erro";
+      try { const j = await error.context.json(); if (j && j.erro) m = j.erro; } catch (_) { /* sem corpo JSON */ }
+      throw new Error(m);
+    }
+    return typeof data === "string" ? JSON.parse(data) : data;
   }
 
   // ---------- Catálogo ----------
