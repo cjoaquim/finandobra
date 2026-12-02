@@ -252,7 +252,7 @@
           <button class="btn" type="submit">${T("Enviar comprovativo", "Upload proof")}</button>
         </form>`;
     } else if (p.estado === "em_revisao") {
-      bloco = `<div class="aviso atencao">${T("Recebemos o seu comprovativo. Vamos confirmar o pagamento e enviar-lhe um email.", "We received your proof of payment. We will confirm it and email you.")}</div>`;
+      bloco = `<div class="aviso atencao">${T("Recebemos o seu comprovativo. Vamos confirmar o pagamento, normalmente em 1 a 2 dias úteis. Depois disso, o ficheiro aparece em «As minhas compras».", "We received your proof of payment. We will confirm it, usually within 1–2 business days. Your file will then appear in «My purchases».")}</div>`;
     } else {
       bloco = `<div class="aviso mau">${T("Este pedido já não está ativo.", "This order is no longer active.")}</div>
         <a class="btn sec" data-go="" href="${BASE}">${T("Voltar à loja", "Back to the shop")}</a>`;
